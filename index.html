@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Growix — Agence Digitale Maroc</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #FBFCF4;
+  --bg2: #F4F5E9;
+  --bg3: #ECEEDC;
+  --ink: #16160F;
+  --orange: #FF5400;
+  --orange-deep: #E04800;
+  --green: #1D9E75;
+  --green-light: #4FBE96;
+  --muted: #75756A;
+  --line: rgba(22,22,15,0.10);
+  --line-strong: rgba(22,22,15,0.16);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 60px;
+  background: rgba(251,252,244,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo { display: flex; align-items: center; gap: 8px; }
+.nav-logo img { height: 100px; display: block; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--muted);
+  font-size: 13px; font-weight: 500; letter-spacing: .03em;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: var(--bg); border: none;
+  padding: 10px 22px; border-radius: 8px; font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: background .2s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--orange); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 140px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -260px; left: 50%; transform: translateX(-50%);
+  width: 760px; height: 760px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,84,0,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  color: var(--orange); text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block;
+  width: 32px; height: 1px; background: var(--orange); opacity: .5;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(48px, 7.5vw, 92px);
+  font-weight: 600; line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 28px;
+}
+.hero h1 .accent {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--orange);
+}
+.hero-sub {
+  font-size: 18px; font-weight: 300; color: var(--muted);
+  max-width: 560px; margin: 0 auto 48px;
+  line-height: 1.8;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--orange); color: #fff; border: none;
+  padding: 15px 32px; border-radius: 10px; font-size: 15px;
+  font-weight: 600; cursor: pointer; transition: all .2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--orange-deep); transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line-strong);
+  padding: 15px 32px; border-radius: 10px; font-size: 15px;
+  font-weight: 500; cursor: pointer; transition: all .2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange-deep); }
+.hero-stats {
+  display: flex; gap: 60px; margin-top: 80px;
+  padding-top: 50px; border-top: 1px solid var(--line);
+}
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 40px; font-weight: 600;
+  color: var(--ink);
+}
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; letter-spacing: .04em; }
+
+/* SECTION GENERIC */
+section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  color: var(--orange); text-transform: uppercase; margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(34px, 3.8vw, 52px);
+  font-weight: 600; line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+.section-title em { font-style: italic; color: var(--orange); font-weight: 500; }
+.section-sub {
+  font-size: 16px; color: var(--muted); max-width: 520px; line-height: 1.8;
+}
+
+/* SERVICES */
+#services { padding-top: 60px; }
+.services-header { margin-bottom: 64px; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.service-card {
+  background: var(--bg2);
+  padding: 40px 36px;
+  border: 1px solid var(--line);
+  transition: background .25s, transform .2s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s ease;
+}
+.service-card:hover { background: var(--bg3); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.icon-orange { background: rgba(255,84,0,0.10); }
+.icon-green { background: rgba(29,158,117,0.10); }
+.icon-ink { background: rgba(22,22,15,0.06); }
+.service-name {
+  font-size: 17px; font-weight: 600; margin-bottom: 10px; color: var(--ink);
+}
+.service-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.75;
+}
+.service-tags {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px;
+}
+.tag {
+  font-size: 10px; font-weight: 500; letter-spacing: .04em;
+  padding: 3px 9px; border-radius: 99px;
+  border: 1px solid var(--line-strong); color: var(--orange-deep);
+}
+
+/* PROCESS */
+#process { padding-top: 0; }
+.process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 60px; position: relative; }
+.process-grid::before {
+  content: '';
+  position: absolute; top: 28px; left: 10%; right: 10%;
+  height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), var(--line-strong), transparent);
+}
+.process-step { text-align: center; padding: 0 20px; position: relative; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 600; color: var(--orange);
+}
+.step-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+.step-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* PORTFOLIO */
+#portfolio { padding-top: 100px; }
+.portfolio-header { margin-bottom: 56px; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.portfolio-item {
+  border-radius: 14px; overflow: hidden;
+  background: var(--bg2); border: 1px solid var(--line);
+  transition: transform .25s, border-color .25s;
+  cursor: pointer;
+  position: relative;
+  display: flex; flex-direction: column;
+}
+.portfolio-item:hover { transform: translateY(-4px); border-color: var(--orange); }
+.portfolio-item.big { grid-column: span 2; }
+.portfolio-thumb {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 36px; position: relative; overflow: hidden;
+}
+.thumb-1 { background: linear-gradient(135deg, #2a1a08 0%, #4a2c0c 100%); }
+.thumb-2 { background: linear-gradient(135deg, #051a12 0%, #0a3325 100%); }
+.thumb-3 { background: linear-gradient(135deg, #2a0f05 0%, #4a1c08 100%); }
+.thumb-4 { background: linear-gradient(135deg, #0a1a14 0%, #133a2c 100%); }
+.thumb-5 { background: linear-gradient(135deg, #211505 0%, #3a2a0a 100%); }
+.portfolio-thumb-label {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 600;
+  opacity: .22; letter-spacing: -1px;
+  position: absolute;
+  color: #fff;
+}
+
+/* hover overlay revealing "see project" action */
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: rgba(22,16,8,0.55);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .25s ease;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.portfolio-view-btn {
+  background: var(--orange); color: #fff;
+  font-size: 12px; font-weight: 600; letter-spacing: .03em;
+  padding: 10px 20px; border-radius: 99px;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  transform: translateY(6px); transition: transform .25s ease;
+}
+.portfolio-item:hover .portfolio-view-btn { transform: translateY(0); }
+.portfolio-view-btn:hover { background: var(--orange-deep); }
+
+.portfolio-info { padding: 20px 22px; }
+.portfolio-cat { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+.portfolio-name { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.portfolio-desc { font-size: 12px; color: var(--muted); }
+
+/* PRICING */
+#pricing { padding-top: 100px; }
+.pricing-header { margin-bottom: 56px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.pricing-card {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 16px; padding: 36px 30px;
+  transition: border-color .2s;
+  position: relative;
+}
+.pricing-card:hover { border-color: var(--orange); }
+.pricing-card.featured {
+  border-color: var(--orange);
+  background: linear-gradient(160deg, rgba(255,84,0,0.06) 0%, var(--bg2) 100%);
+}
+.featured-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--orange); color: #fff;
+  font-size: 10px; font-weight: 600; letter-spacing: .08em;
+  padding: 4px 14px; border-radius: 99px; white-space: nowrap;
+}
+.plan-name { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.plan-price {
+  font-family: 'Fraunces', serif;
+  font-size: 42px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+}
+.plan-price span { font-size: 16px; font-weight: 400; color: var(--muted); }
+.plan-sub { font-size: 12px; color: var(--muted); margin-bottom: 28px; }
+.plan-divider { height: 1px; background: var(--line); margin-bottom: 24px; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.plan-features li {
+  font-size: 13px; color: var(--muted);
+  display: flex; align-items: center; gap: 10px;
+}
+.plan-features li::before {
+  content: ''; width: 16px; height: 16px; border-radius: 50%;
+  background: rgba(29,158,117,0.12); border: 1px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%231D9E75' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center;
+}
+.plan-features li.off { opacity: .4; }
+.plan-features li.off::before {
+  background-color: transparent; border-color: var(--line-strong);
+  background-image: none;
+}
+.plan-btn {
+  width: 100%; margin-top: 28px; padding: 12px;
+  border-radius: 8px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all .2s; border: none;
+}
+.btn-plan-ghost {
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn-plan-ghost:hover { border-color: var(--orange); color: var(--orange-deep); }
+.btn-plan-solid { background: var(--orange); color: #fff; }
+.btn-plan-solid:hover { background: var(--orange-deep); }
+
+/* TESTIMONIALS */
+#testimonials { padding-top: 100px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 56px; }
+.testi-card {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 14px; padding: 28px 26px;
+}
+.testi-quote {
+  font-size: 13px; color: var(--muted); line-height: 1.8;
+  margin-bottom: 20px; font-style: italic;
+}
+.testi-quote::before { content: '"'; color: var(--orange); font-size: 18px; font-family: 'Fraunces', serif; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: #fff; flex-shrink: 0;
+}
+.av1 { background: linear-gradient(135deg, var(--orange), #ff8a4d); }
+.av2 { background: linear-gradient(135deg, var(--green), var(--green-light)); }
+.av3 { background: linear-gradient(135deg, #16160F, #4a4a3e); }
+.testi-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.testi-role { font-size: 11px; color: var(--muted); }
+.testi-stars { color: var(--orange); font-size: 12px; margin-bottom: 14px; letter-spacing: 2px; }
+
+/* CTA SECTION */
+#contact {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  max-width: 1200px; margin: 0 auto 100px;
+  padding: 80px 60px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+#contact::before {
+  content: '';
+  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,84,0,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(34px,3.8vw,54px); font-weight: 600;
+  margin-bottom: 16px; line-height: 1.15;
+}
+.contact-title em { font-style: italic; color: var(--orange); font-weight: 500; }
+.contact-sub { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto 40px; }
+.contact-methods { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+.contact-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 99px; padding: 10px 18px;
+  font-size: 13px; color: var(--muted);
+}
+.chip-dot { width: 7px; height: 7px; border-radius: 50%; }
+.chip-green { background: var(--green); }
+.btn-whatsapp {
+  background: #25D366; color: #fff; border: none;
+  padding: 15px 32px; border-radius: 10px; font-size: 15px;
+  font-weight: 600; cursor: pointer; transition: all .2s;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-whatsapp:hover { background: #1fb858; transform: translateY(-1px); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1200px; margin: 0 auto;
+  font-size: 12px; color: var(--muted);
+}
+.footer-logo { display: flex; align-items: center; }
+.footer-logo img { height: 22px; display: block; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--orange-deep); }
+
+/* WHATSAPP FLOATING BUTTON */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 200;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.45);
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+  animation: floatPulse 2.6s ease-in-out infinite;
+}
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 26px rgba(37,211,102,0.55);
+}
+.whatsapp-float svg { width: 30px; height: 30px; }
+@keyframes floatPulse {
+  0%, 100% { box-shadow: 0 6px 20px rgba(37,211,102,0.45); }
+  50% { box-shadow: 0 6px 26px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.12); }
+}
+
+/* LIGHTBOX (portfolio modal) */
+.lightbox-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(10,9,5,0.78);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 24px;
+}
+.lightbox-overlay.open { display: flex; }
+.lightbox-card {
+  background: var(--bg); border-radius: 18px;
+  max-width: 760px; width: 100%;
+  max-height: 88vh; overflow-y: auto;
+  position: relative;
+  border: 1px solid var(--line);
+}
+.lightbox-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg2); border: 1px solid var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 18px; color: var(--ink);
+  z-index: 2;
+}
+.lightbox-close:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+.lightbox-hero {
+  height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.lightbox-hero-label {
+  font-family: 'Fraunces', serif; font-size: 34px; font-weight: 600;
+  color: #fff; opacity: .9; letter-spacing: -1px;
+}
+.lightbox-body { padding: 32px 36px 36px; }
+.lightbox-cat { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+.lightbox-title { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; margin-bottom: 14px; color: var(--ink); }
+.lightbox-desc { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+.lightbox-gallery { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 24px; }
+.lightbox-gallery-item {
+  height: 90px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: rgba(255,255,255,0.55); font-weight: 500;
+}
+.lightbox-stats { display: flex; gap: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.lightbox-stat-num { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; color: var(--orange); }
+.lightbox-stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.lightbox-cta { margin-top: 24px; }
+.lightbox-cta a {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ink); color: var(--bg);
+  font-size: 13px; font-weight: 600; padding: 12px 22px;
+  border-radius: 8px; text-decoration: none; transition: background .2s;
+}
+.lightbox-cta a:hover { background: var(--orange); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeUp .6s ease both; }
+.hero h1      { animation: fadeUp .7s .1s ease both; }
+.hero-sub     { animation: fadeUp .7s .2s ease both; }
+.hero-btns    { animation: fadeUp .7s .3s ease both; }
+.hero-stats   { animation: fadeUp .7s .4s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section { padding: 70px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .process-grid::before { display: none; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-item.big { grid-column: span 1; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 32px; flex-wrap: wrap; justify-content: center; }
+  #contact { padding: 50px 24px; }
+  #process { padding-top: 0; }
+  footer { flex-direction: column; gap: 16px; text-align: center; }
+  .whatsapp-float { bottom: 18px; right: 18px; width: 54px; height: 54px; }
+  .lightbox-gallery { grid-template-columns: repeat(2,1fr); }
+  .lightbox-stats { flex-wrap: wrap; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><img src="logo.png" alt="Growix"/></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Processus</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Démarrer un projet</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Agence Digitale — Maroc</div>
+  <h1>Votre business,<br/><span class="accent">visible sur le web.</span></h1>
+  <p class="hero-sub">Growix accompagne les PME, startups et ateliers marocains dans leur transformation digitale. Sites web, contenu, SEO, SEA — on s'occupe de tout.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">Voir nos services</a>
+    <a href="#contact" class="btn-ghost">Parler de votre projet</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">+80</div>
+      <div class="stat-label">Projets livrés</div>
+    </div>
+    <div>
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Note client</div>
+    </div>
+    <div>
+      <div class="stat-num">3x</div>
+      <div class="stat-label">Croissance moyenne</div>
+    </div>
+    <div>
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Délai de réponse</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-eyebrow">Ce qu'on fait</div>
+    <h2 class="section-title">Des services digitaux<br/><em>de A à Z.</em></h2>
+    <p class="section-sub">De la création de votre site jusqu'à la gestion de votre visibilité en ligne — on vous accompagne à chaque étape.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon icon-orange">🌐</div>
+      <div class="service-name">Création de site web</div>
+      <div class="service-desc">Sites vitrines, e-commerce et applications web sur mesure. Design moderne, rapide, et optimisé mobile.</div>
+      <div class="service-tags">
+        <span class="tag">WordPress</span>
+        <span class="tag">Shopify</span>
+        <span class="tag">React</span>
+        <span class="tag">Sur mesure</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-green">✍️</div>
+      <div class="service-name">Création de contenu</div>
+      <div class="service-desc">Articles de blog, posts réseaux sociaux, scripts vidéo, newsletters — du contenu qui engage et convertit.</div>
+      <div class="service-tags">
+        <span class="tag">Copywriting</span>
+        <span class="tag">Réseaux sociaux</span>
+        <span class="tag">Blog</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-orange">📍</div>
+      <div class="service-name">Référencement local</div>
+      <div class="service-desc">Google My Business, SEO local, citations et avis. Soyez trouvé par vos clients dans votre ville.</div>
+      <div class="service-tags">
+        <span class="tag">Google Maps</span>
+        <span class="tag">GMB</span>
+        <span class="tag">Local SEO</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-green">🔍</div>
+      <div class="service-name">SEO — Référencement naturel</div>
+      <div class="service-desc">Audit technique, optimisation on-page, stratégie de mots-clés et link building pour remonter dans Google durablement.</div>
+      <div class="service-tags">
+        <span class="tag">Audit SEO</span>
+        <span class="tag">On-page</span>
+        <span class="tag">Backlinks</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-ink">⚡</div>
+      <div class="service-name">SEA — Publicité Google</div>
+      <div class="service-desc">Campagnes Google Ads & Meta Ads pilotées par la data. On optimise chaque dirham de votre budget pub.</div>
+      <div class="service-tags">
+        <span class="tag">Google Ads</span>
+        <span class="tag">Meta Ads</span>
+        <span class="tag">ROI tracking</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-orange">🎨</div>
+      <div class="service-name">Branding & identité visuelle</div>
+      <div class="service-desc">Logo, charte graphique, kit de marque complet. Une identité cohérente qui inspire confiance dès le premier regard.</div>
+      <div class="service-tags">
+        <span class="tag">Logo</span>
+        <span class="tag">Charte</span>
+        <span class="tag">Brand kit</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-green">📱</div>
+      <div class="service-name">Social media management</div>
+      <div class="service-desc">Gestion de vos pages Instagram, Facebook, LinkedIn et TikTok. Calendrier éditorial, design et publication inclus.</div>
+      <div class="service-tags">
+        <span class="tag">Instagram</span>
+        <span class="tag">LinkedIn</span>
+        <span class="tag">TikTok</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-ink">📧</div>
+      <div class="service-name">Email marketing</div>
+      <div class="service-desc">Newsletters, séquences automatisées et campagnes de relance. Transformez votre liste email en machine à ventes.</div>
+      <div class="service-tags">
+        <span class="tag">Mailchimp</span>
+        <span class="tag">Automation</span>
+        <span class="tag">Segmentation</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon icon-orange">📊</div>
+      <div class="service-name">Analytics & reporting</div>
+      <div class="service-desc">Dashboard de performance, rapports mensuels et recommandations actionnables pour piloter votre croissance par les chiffres.</div>
+      <div class="service-tags">
+        <span class="tag">Google Analytics</span>
+        <span class="tag">Dashboard</span>
+        <span class="tag">KPIs</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div id="process" style="padding: 0 60px 100px; max-width:1260px; margin:0 auto;">
+  <div style="background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:70px 60px;">
+    <div class="section-eyebrow">Notre méthode</div>
+    <h2 class="section-title">Un projet livré en<br/><em>4 étapes claires.</em></h2>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Découverte</div>
+        <div class="step-desc">On écoute votre vision, vos objectifs et votre marché pour cadrer le projet.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-title">Stratégie</div>
+        <div class="step-desc">On définit la roadmap digitale — contenu, design, SEO, canaux prioritaires.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-title">Production</div>
+        <div class="step-desc">Notre équipe crée, code et optimise chaque élément avec rigueur et créativité.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-title">Croissance</div>
+        <div class="step-desc">On suit les résultats, on ajuste et on scale ce qui performe. Toujours.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="padding-top:0">
+  <div class="portfolio-header">
+    <div class="section-eyebrow">Nos réalisations</div>
+    <h2 class="section-title">Des projets qui<br/><em>parlent d'eux-mêmes.</em></h2>
+  </div>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-item big" onclick="openProject('atlas')">
+      <div class="portfolio-thumb thumb-1">
+        <div class="portfolio-thumb-label">Atlas Immo</div>
+        <div class="portfolio-overlay">
+          <button class="portfolio-view-btn">Voir la réalisation →</button>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Site web + SEO</div>
+        <div class="portfolio-name">Atlas Immobilier</div>
+        <div class="portfolio-desc">Site vitrine moderne + stratégie SEO locale. +340% de visibilité en 3 mois.</div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" onclick="openProject('zahra')">
+      <div class="portfolio-thumb thumb-2">
+        <div class="portfolio-thumb-label">Zahra</div>
+        <div class="portfolio-overlay">
+          <button class="portfolio-view-btn">Voir la réalisation →</button>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Branding + E-commerce</div>
+        <div class="portfolio-name">Zahra Boutique</div>
+        <div class="portfolio-desc">Identité visuelle complète + boutique Shopify.</div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" onclick="openProject('nour')">
+      <div class="portfolio-thumb thumb-3">
+        <div class="portfolio-thumb-label">Nour</div>
+        <div class="portfolio-overlay">
+          <button class="portfolio-view-btn">Voir la réalisation →</button>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Contenu + Social media</div>
+        <div class="portfolio-name">Nour Café</div>
+        <div class="portfolio-desc">Gestion Instagram + création de contenu. ×3 abonnés en 60 jours.</div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" onclick="openProject('techrabat')">
+      <div class="portfolio-thumb thumb-4">
+        <div class="portfolio-thumb-label">TechRabat</div>
+        <div class="portfolio-overlay">
+          <button class="portfolio-view-btn">Voir la réalisation →</button>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">SEA + Analytics</div>
+        <div class="portfolio-name">TechRabat Startup</div>
+        <div class="portfolio-desc">Campagnes Google Ads avec ROI ×4.2 dès le 1er mois.</div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" onclick="openProject('darija')">
+      <div class="portfolio-thumb thumb-5">
+        <div class="portfolio-thumb-label">Darija</div>
+        <div class="portfolio-overlay">
+          <button class="portfolio-view-btn">Voir la réalisation →</button>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Site web + Contenu</div>
+        <div class="portfolio-name">Darija Shop</div>
+        <div class="portfolio-desc">Site e-commerce sur mesure + stratégie de contenu SEO.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="padding-top:100px">
+  <div class="pricing-header">
+    <div class="section-eyebrow">Nos tarifs</div>
+    <h2 class="section-title">Des offres claires,<br/><em>sans mauvaise surprise.</em></h2>
+    <p class="section-sub">Choisissez le pack qui correspond à votre étape. Tout est personnalisable selon votre projet.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">4 500<span>MAD</span></div>
+      <div class="plan-sub">Idéal pour démarrer en ligne</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Site vitrine 5 pages</li>
+        <li>Design responsive mobile</li>
+        <li>Nom de domaine + hébergement</li>
+        <li>Google My Business</li>
+        <li class="off">SEO avancé</li>
+        <li class="off">Gestion réseaux sociaux</li>
+        <li class="off">Campagnes publicitaires</li>
+      </ul>
+      <button class="plan-btn btn-plan-ghost" onclick="window.open('https://wa.me/212721767536?text=Bonjour%20Growix%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20pack%20Starter','_blank')">Choisir Starter</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Le plus populaire</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price">6 500 <span>MAD</span></div>
+      <div class="plan-sub">Pour les businesses en croissance</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Site web complet + blog</li>
+        <li>SEO on-page complet</li>
+        <li>Création de contenu mensuel</li>
+        <li>Gestion 2 réseaux sociaux</li>
+        <li>Rapport analytics mensuel</li>
+        <li>Support prioritaire</li>
+        <li class="off">Campagnes Google/Meta Ads</li>
+      </ul>
+      <button class="plan-btn btn-plan-solid" onclick="window.open('https://wa.me/212721767536?text=Bonjour%20Growix%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20pack%20Growth','_blank')">Choisir Growth</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Scale</div>
+      <div class="plan-price">Sur <span>devis</span></div>
+      <div class="plan-sub">Pour une transformation complète</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Stratégie digitale 360°</li>
+        <li>Site web sur mesure</li>
+        <li>SEO + SEA complet</li>
+        <li>Tous les réseaux sociaux</li>
+        <li>Email marketing automation</li>
+        <li>Dashboard de performance</li>
+        <li>Accompagnement dédié</li>
+      </ul>
+      <button class="plan-btn btn-plan-ghost" onclick="window.open('https://wa.me/212721767536?text=Bonjour%20Growix%2C%20je%20voudrais%20un%20devis%20pour%20le%20pack%20Scale','_blank')">Demander un devis</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="padding-top:100px">
+  <div class="section-eyebrow">Ce qu'ils disent</div>
+  <h2 class="section-title">Nos clients <em>témoignent.</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">Growix a transformé notre présence en ligne en moins de 2 mois. Le site est magnifique et on reçoit enfin des demandes via Google.</div>
+      <div class="testi-author">
+        <div class="testi-avatar av1">KA</div>
+        <div>
+          <div class="testi-name">Karim Alaoui</div>
+          <div class="testi-role">Directeur, Atlas Immobilier</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">L'équipe Growix comprend vraiment le marché marocain. Notre Instagram est passé de 800 à 4000 abonnés organiquement.</div>
+      <div class="testi-author">
+        <div class="testi-avatar av2">SB</div>
+        <div>
+          <div class="testi-name">Sara Benali</div>
+          <div class="testi-role">Fondatrice, Zahra Boutique</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">ROI exceptionnel sur nos Google Ads. Growix a optimisé nos campagnes et nos ventes ont triplé en 6 semaines.</div>
+      <div class="testi-author">
+        <div class="testi-avatar av3">YM</div>
+        <div>
+          <div class="testi-name">Youssef Mansouri</div>
+          <div class="testi-role">CEO, TechRabat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CONTACT -->
+<div style="padding: 60px 60px 0; max-width:1260px; margin:0 auto;">
+  <div id="contact">
+    <div class="section-eyebrow" style="justify-content:center;display:flex">On démarre ?</div>
+    <h2 class="contact-title">Votre projet mérite<br/><em>d'être visible.</em></h2>
+    <p class="contact-sub">Dites-nous ce que vous voulez accomplir. On vous répond en moins de 24h avec un plan d'action concret.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="https://wa.me/212721767536" target="_blank" class="btn-whatsapp">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.93.56 3.73 1.5 5.27L2 22l4.97-1.6a9.86 9.86 0 0 0 5.07 1.38h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.94 1.34-.5.05-1 .25-3.38-.7-2.86-1.14-4.7-4.06-4.84-4.25-.14-.18-1.16-1.54-1.16-2.94 0-1.4.74-2.08 1-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.18-.16.3-.3.46-.14.16-.3.36-.43.48-.14.13-.28.27-.12.55.16.28.72 1.18 1.55 1.92 1.07.94 1.97 1.24 2.25 1.38.28.14.45.12.62-.05.17-.18.7-.81.89-1.09.18-.28.37-.23.62-.14.25.1 1.6.76 1.87.9.28.14.46.21.53.32.07.12.07.66-.17 1.35z"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:growixmaroc@gmail.com" class="btn-ghost">growixmaroc@gmail.com</a>
+    </div>
+    <div class="contact-methods">
+      <div class="contact-chip"><span class="chip-dot chip-green"></span>Disponible maintenant</div>
+      <div class="contact-chip">Nouaceur, Maroc</div>
+      <div class="contact-chip">Réponse sous 24h</div>
+      <a href="https://www.instagram.com/growix.maroc/" target="_blank" class="contact-chip" style="text-decoration:none">@growix.maroc</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo"><img src="logo.png" alt="Growix" style="max-width: 100px; height: auto; display: inline-block; vertical-align: middle; transition: transform 0.3s ease;"/>
+</a>
+  <div>© 2026 Growix. Tous droits réservés.</div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/growix.maroc/" target="_blank">Instagram</a>
+    <a href="https://wa.me/212721767536" target="_blank">WhatsApp</a>
+    <a href="#">Mentions légales</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/212721767536?text=Bonjour%20Growix%2C%20j%27aimerais%20avoir%20plus%20d%27informations." target="_blank" class="whatsapp-float" aria-label="Contacter Growix sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.93.56 3.73 1.5 5.27L2 22l4.97-1.6a9.86 9.86 0 0 0 5.07 1.38h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.94 1.34-.5.05-1 .25-3.38-.7-2.86-1.14-4.7-4.06-4.84-4.25-.14-.18-1.16-1.54-1.16-2.94 0-1.4.74-2.08 1-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.18-.16.3-.3.46-.14.16-.3.36-.43.48-.14.13-.28.27-.12.55.16.28.72 1.18 1.55 1.92 1.07.94 1.97 1.24 2.25 1.38.28.14.45.12.62-.05.17-.18.7-.81.89-1.09.18-.28.37-.23.62-.14.25.1 1.6.76 1.87.9.28.14.46.21.53.32.07.12.07.66-.17 1.35z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="closeProjectOnBg(event)">
+  <div class="lightbox-card">
+    <button class="lightbox-close" onclick="closeProject()">✕</button>
+    <div class="lightbox-hero" id="lightboxHero">
+      <div class="lightbox-hero-label" id="lightboxHeroLabel"></div>
+    </div>
+    <div class="lightbox-body">
+      <div class="lightbox-cat" id="lightboxCat"></div>
+      <div class="lightbox-title" id="lightboxTitle"></div>
+      <div class="lightbox-desc" id="lightboxDesc"></div>
+      <div class="lightbox-gallery" id="lightboxGallery"></div>
+      <div class="lightbox-stats" id="lightboxStats"></div>
+      <div class="lightbox-cta">
+        <a href="https://wa.me/212721767536" target="_blank">Discuter d'un projet similaire →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  atlas: {
+    thumbClass: 'thumb-1',
+    label: 'Atlas Immo',
+    cat: 'Site web + SEO',
+    title: 'Atlas Immobilier',
+    desc: "Refonte complète du site vitrine pour cette agence immobilière de Casablanca : nouvelle arborescence, fiches biens optimisées, prise de rendez-vous en ligne et stratégie de SEO local ciblant les recherches immobilières par quartier.",
+    gallery: ['Page d’accueil', 'Fiche bien', 'Page contact'],
+    stats: [['+340%', 'Visibilité Google'], ['12', 'Pages livrées'], ['3 mois', 'Durée du projet']]
+  },
+  zahra: {
+    thumbClass: 'thumb-2',
+    label: 'Zahra',
+    cat: 'Branding + E-commerce',
+    title: 'Zahra Boutique',
+    desc: "Création d'une identité visuelle complète (logo, charte graphique, packaging) et mise en ligne d'une boutique Shopify sur mesure, du catalogue produit jusqu'au paiement en ligne.",
+    gallery: ['Logo & charte', 'Boutique Shopify', 'Packaging'],
+    stats: [['100%', 'Identité sur mesure'], ['45', 'Produits mis en ligne'], ['6 sem.', 'Durée du projet']]
+  },
+  nour: {
+    thumbClass: 'thumb-3',
+    label: 'Nour',
+    cat: 'Contenu + Social media',
+    title: 'Nour Café',
+    desc: "Gestion complète des réseaux sociaux : calendrier éditorial, shooting et création de contenu, copywriting et community management pour ce café de quartier à Rabat.",
+    gallery: ['Visuel Instagram', 'Reel produit', 'Story highlight'],
+    stats: [['×3', 'Abonnés en 60 jours'], ['24', 'Posts par mois'], ['+180%', 'Engagement']]
+  },
+  techrabat: {
+    thumbClass: 'thumb-4',
+    label: 'TechRabat',
+    cat: 'SEA + Analytics',
+    title: 'TechRabat Startup',
+    desc: "Mise en place et pilotage de campagnes Google Ads et Meta Ads pour cette startup tech, avec dashboard de suivi de performance en temps réel et optimisation continue du budget publicitaire.",
+    gallery: ['Dashboard Ads', 'Rapport mensuel', 'Funnel conversion'],
+    stats: [['×4.2', 'ROI dès le 1er mois'], ['-38%', 'Coût par lead'], ['1 mois', 'Avant résultats']]
+  },
+  darija: {
+    thumbClass: 'thumb-5',
+    label: 'Darija',
+    cat: 'Site web + Contenu',
+    title: 'Darija Shop',
+    desc: "Développement d'un site e-commerce sur mesure et stratégie de contenu SEO ciblant les recherches en darija et en français, pour maximiser la visibilité auprès de la clientèle locale.",
+    gallery: ['Page produit', 'Catalogue', 'Article de blog'],
+    stats: [['+210%', 'Trafic organique'], ['60', 'Produits en ligne'], ['2 mois', 'Mise en ligne']]
+  }
+};
+
+function openProject(key) {
+  const p = projects[key];
+  if (!p) return;
+  document.getElementById('lightboxHero').className = 'lightbox-hero ' + p.thumbClass;
+  document.getElementById('lightboxHeroLabel').textContent = p.label;
+  document.getElementById('lightboxCat').textContent = p.cat;
+  document.getElementById('lightboxTitle').textContent = p.title;
+  document.getElementById('lightboxDesc').textContent = p.desc;
+
+  const gallery = document.getElementById('lightboxGallery');
+  gallery.innerHTML = '';
+  p.gallery.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'lightbox-gallery-item ' + p.thumbClass;
+    div.textContent = item;
+    gallery.appendChild(div);
+  });
+
+  const stats = document.getElementById('lightboxStats');
+  stats.innerHTML = '';
+  p.stats.forEach(([num, label]) => {
+    const div = document.createElement('div');
+    div.innerHTML = '<div class="lightbox-stat-num">' + num + '</div><div class="lightbox-stat-label">' + label + '</div>';
+    stats.appendChild(div);
+  });
+
+  document.getElementById('lightboxOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProject() {
+  document.getElementById('lightboxOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeProjectOnBg(e) {
+  if (e.target.id === 'lightboxOverlay') closeProject();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeProject();
+});
+</script>
+
+</body>
+</html>
